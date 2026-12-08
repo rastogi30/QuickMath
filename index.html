@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMath | Timed Mental Math Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="QuickMath home">
+                <span class="brand-mark">∑</span>
+                <span><strong>QuickMath</strong><small>Build speed. Build accuracy.</small></span>
+            </a>
+            <span class="top-tag">MENTAL MATH TRAINER</span>
+        </header>
+
+        <main>
+            <section id="homeScreen">
+                <div class="hero">
+                    <p class="eyebrow">YOUR DAILY PRACTICE</p>
+                    <h1>Train your calculation speed.</h1>
+                    <p>Choose one topic, complete 10 timed questions, and review your result.</p>
+                </div>
+
+                <div class="settings-card">
+                    <div>
+                        <strong>Multiplication table range</strong>
+                        <p>Choose which tables appear in the multiplication test.</p>
+                    </div>
+                    <select id="tableRange" aria-label="Multiplication table range">
+                        <option value="1-20">Tables 1–20</option>
+                        <option value="20-25">Tables 20–25</option>
+                    </select>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Choose a practice test</h2>
+                        <p>Each test is independent. You do not need to complete all topics.</p>
+                    </div>
+                    <span class="question-count">10 QUESTIONS EACH</span>
+                </div>
+
+                <div class="topic-grid">
+                    <button class="topic-card" data-topic="tables">
+                        <span class="topic-icon">×</span><span class="topic-title">Multiplication Tables</span>
+                        <span class="topic-desc">Tables 1–20 or 20–25</span><span class="topic-meta">10 sec / question ·
+                            1 min 40 sec</span>
+                    </button>
+                    <button class="topic-card" data-topic="consecutive">
+                        <span class="topic-icon">↗</span><span class="topic-title">Consecutive Multiplication</span>
+                        <span class="topic-desc">Multiply n × (n + 1), n from 1–25</span><span class="topic-meta">10 sec
+                            / question · 1 min 40 sec</span>
+                    </button>
+                    <button class="topic-card" data-topic="squares">
+                        <span class="topic-icon">²</span><span class="topic-title">Square Numbers</span>
+                        <span class="topic-desc">Squares from 1² to 30²</span><span class="topic-meta">10 sec / question
+                            · 1 min 40 sec</span>
+                    </button>
+                    <button class="topic-card" data-topic="cubes">
+                        <span class="topic-icon">³</span><span class="topic-title">Cube Numbers</span>
+                        <span class="topic-desc">Cubes from 1³ to 25³</span><span class="topic-meta">10 sec / question ·
+                            1 min 40 sec</span>
+                    </button>
+                    <button class="topic-card wide-card" data-topic="mixed">
+                        <span class="topic-icon">±</span><span class="topic-title">Mixed Calculations</span>
+                        <span class="topic-desc">Addition, subtraction, multiplication, division and combined
+                            operations</span>
+                        <span class="topic-meta">30 sec / question · 5 minutes</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="testScreen" class="hidden">
+                <div class="test-top">
+                    <button id="exitTest" class="text-button">← Exit test</button>
+                    <span id="testTopicLabel" class="test-topic-label"></span>
+                </div>
+                <div class="test-heading">
+                    <div>
+                        <p class="eyebrow">TIMED PRACTICE</p>
+                        <h1 id="testTitle">Multiplication Tables</h1>
+                    </div>
+                    <div class="timer-box"><span>TIME LEFT</span><strong id="timer">10</strong><small>seconds</small>
+                    </div>
+                </div>
+                <div class="progress-row"><span id="questionCounter">Question 1 of 10</span><span
+                        id="progressPercent">10%</span></div>
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <div class="question-card">
+                    <p class="eyebrow">SOLVE THIS</p>
+                    <div id="question" class="question">7 × 8 = ?</div>
+                    <p id="questionHint" class="question-hint">Type your answer before the timer ends.</p>
+                </div>
+
+                <form id="answerForm" class="answer-form">
+                    <input id="answerInput" type="number" step="1" inputmode="numeric" autocomplete="off"
+                        placeholder="Your answer" required>
+                    <button id="submitAnswer" class="primary-button" type="submit">Submit answer</button>
+                </form>
+                <p id="instantFeedback" class="instant-feedback" aria-live="polite"></p>
+                <p class="test-note">The next question starts automatically after you submit or time runs out.</p>
+            </section>
+
+            <section id="resultScreen" class="hidden">
+                <div class="result-header">
+                    <p class="eyebrow">TEST COMPLETED</p>
+                    <h1>Your result</h1>
+                    <p id="resultSubtitle">Here is how you performed.</p>
+                </div>
+                <div class="result-score-card">
+                    <span>ACCURACY</span>
+                    <strong id="accuracy">0%</strong>
+                    <div class="result-progress">
+                        <div id="accuracyBar"></div>
+                    </div>
+                    <p id="resultSummary">You got 0 out of 10 correct.</p>
+                </div>
+                <div class="result-grid">
+                    <div class="result-stat"><span>Correct</span><strong id="resultCorrect">0</strong></div>
+                    <div class="result-stat"><span>Incorrect</span><strong id="resultIncorrect">0</strong></div>
+                    <div class="result-stat"><span>Unattempted</span><strong id="resultUnattempted">0</strong></div>
+                    <div class="result-stat"><span>Time used</span><strong id="resultTime">0:00</strong></div>
+                </div>
+                <div class="review-card">
+                    <div class="review-heading">
+                        <h2>Question review</h2><span>All 10 questions</span>
+                    </div>
+                    <div id="reviewList"></div>
+                </div>
+                <div class="result-actions">
+                    <button id="retryTest" class="primary-button">Try this test again</button>
+                    <button id="backHome" class="secondary-button">Choose another topic</button>
+                </div>
+            </section>
+        </main>
+        <footer>QuickMath · Practice a little every day.</footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
